@@ -6,3 +6,11 @@ export const checkRole = async (role: Roles) => {
 
   return sessionClaims?.metadata?.role === role.toLowerCase();
 };
+
+export const getRole = async () => {
+  const { sessionClaims } = await auth();
+
+  const role = sessionClaims?.metadata.role!?.toLowerCase() || "patient";
+
+  return role;
+};
